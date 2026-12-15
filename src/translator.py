@@ -1,6 +1,6 @@
 """Модуль синтаксического преобразования и генерации XML."""
 
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et
 from xml.dom import minidom
 from lark import Lark, Token, Tree
 from lark.exceptions import LarkError
@@ -107,7 +107,7 @@ def build_xml_tree(parent, data):
     """Рекурсивно заполняет XML-дерево из словаря или примитива."""
     if isinstance(data, dict):
         for key, val in data.items():
-            child = ET.SubElement(parent, key)
+            child = et.SubElement(parent, key)
             build_xml_tree(child, val)
     else:
         parent.text = str(data)
@@ -115,9 +115,9 @@ def build_xml_tree(parent, data):
 
 def to_pretty_xml(data, root_tag="config"):
     """Сериализует данные Python в форматированный XML."""
-    root = ET.Element(root_tag)
+    root = et.Element(root_tag)
     build_xml_tree(root, data)
-    raw_bytes = ET.tostring(root, encoding="utf-8")
+    raw_bytes = et.tostring(root, encoding="utf-8")
     parsed = minidom.parseString(raw_bytes)
     return parsed.toprettyxml(indent="  ", encoding="utf-8").decode("utf-8")
 

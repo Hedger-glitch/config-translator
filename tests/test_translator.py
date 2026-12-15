@@ -3,7 +3,7 @@
 from contextlib import redirect_stderr
 import io
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et
 from src.evaluator import ConfigTranslationError
 from src.translator import translate_config
 
@@ -14,7 +14,7 @@ class TestConfigTranslator(unittest.TestCase):
     def _to_root(self, text):
         """Транслирует текст и возвращает корень XML-дерева."""
         xml_str = translate_config(text)
-        return ET.fromstring(xml_str)
+        return et.fromstring(xml_str)
 
     def test_comments(self):
         """Проверяет однострочные и многострочные комментарии."""
